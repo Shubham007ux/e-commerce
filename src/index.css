@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nexcart: #FF6B35;
+  --color-nexcart-dark: #E55A2B;
+  --color-nexcart-light: #FF8F66;
+  --color-navy: #1A1A2E;
+  --color-navy-light: #16213E;
+  --color-navy-lighter: #0F3460;
+  --color-surface: #F8F9FA;
+  --color-surface-dark: #E9ECEF;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #F8F9FA;
+    color: #1A1A2E;
+  }
+
+  .dark body {
+    background-color: #1A1A2E;
+    color: #E9ECEF;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-nexcart hover:bg-nexcart-dark text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-navy hover:bg-navy-light text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border-2 border-nexcart text-nexcart hover:bg-nexcart hover:text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-200 hover:shadow-md;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-nexcart/50 focus:border-nexcart transition-all duration-200 text-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-nexcart/10 hover:text-nexcart transition-all duration-200 text-sm font-medium;
+  }
+
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg bg-nexcart/10 text-nexcart font-medium text-sm;
+  }
+
+  .section-title {
+    @apply text-xl md:text-2xl font-bold text-navy font-[var(--font-display)];
+  }
+
+  .price-tag {
+    @apply text-lg font-bold text-navy;
+  }
+
+  .mrp-tag {
+    @apply text-sm text-gray-400 line-through;
+  }
+
+  .discount-tag {
+    @apply text-sm font-semibold text-green-600;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #FF6B35, #FF8F66);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s ease-out;
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
